@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.vercel/
+data/snapshot.tmp
+__pycache__/
+.claude/settings.local.json
+.impeccable/config.local.json

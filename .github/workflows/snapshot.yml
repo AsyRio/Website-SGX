@@ -1,0 +1,40 @@
+name: Snapshot harian
+
+on:
+  schedule:
+    - cron: "47 20 * * *"   # 03.47 WIB setiap hari
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/lib/data.test.mjs
+      - run: node scripts/update_snapshot.mjs
+      - name: Simpan data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshot.json data/snapshots
+          git diff --cached --quiet && exit 0
+          git commit -m "Perbarui snapshot pemain"
+          git pull --rebase
+          git push
+      # Isi secret ini bila commit dari bot tidak memicu deploy di Vercel.
+      - name: Picu deploy Vercel
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$HOOK" ]; then curl -fsS -X POST "$HOOK"; fi

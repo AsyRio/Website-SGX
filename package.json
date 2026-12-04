@@ -1,0 +1,29 @@
+{
+  "name": "sgx-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "prebuild": "node scripts/check_character_images.mjs",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test scripts/lib/data.test.mjs",
+    "snapshot": "node scripts/update_snapshot.mjs",
+    "images": "node scripts/fetch_character_images.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2"
+  }
+}
