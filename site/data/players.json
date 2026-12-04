@@ -1,21 +1,21 @@
 {
-  "fetched_until": 1796329432,
+  "fetched_until": 1796385296,
   "players": [
     {
       "tekken_id": "2hRRJR3G7My6",
       "name": "DNEXUS|WARNINGZ",
-      "last_seen": 1796298340,
+      "last_seen": 1796353418,
       "characters": {
         "42": {
-          "matches": 362,
-          "last_seen": 1796298340,
+          "matches": 380,
+          "last_seen": 1796353418,
           "rank_id": 34
         }
       },
       "main": {
         "character": "Anna",
         "rank": "God of Destruction V",
-        "matches": 362
+        "matches": 380
       }
     },
     {
@@ -48,23 +48,23 @@
     {
       "tekken_id": "574GNG4gYrM4",
       "name": "SGX | lilROOKIE",
-      "last_seen": 1796132670,
+      "last_seen": 1796368318,
       "characters": {
         "3": {
-          "matches": 17,
-          "last_seen": 1796132670,
+          "matches": 22,
+          "last_seen": 1796368318,
           "rank_id": 33
         },
         "48": {
-          "matches": 4,
-          "last_seen": 1795760582,
+          "matches": 10,
+          "last_seen": 1796367074,
           "rank_id": 31
         }
       },
       "main": {
         "character": "Yoshimitsu",
         "rank": "God of Destruction IV",
-        "matches": 17
+        "matches": 22
       }
     }
   ]
